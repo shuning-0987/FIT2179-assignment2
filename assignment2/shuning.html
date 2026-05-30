@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rhythm of Movement in Malaysia</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="data/mobility_summary.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">FIT2179 Data Visualisation 2</p>
+        <h1>The Rhythm of Movement in Malaysia</h1>
+        <p class="subtitle">
+          A public-facing data story about how movement rises, falls, and concentrates across
+          Malaysia's gateways, public transport systems, and intercity rail corridors.
+        </p>
+        <div class="source-strip" aria-label="Datasets used in this visualisation">
+          <span>Arrivals by state of entry</span>
+          <span>Daily public transport ridership</span>
+          <span>Daily KTMB ridership</span>
+          <span>Monthly KTMB ridership</span>
+          <span>14 charts</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="map-section">
+      <div class="section-grid">
+        <div>
+          <h2>Malaysia's Mobility Gateways</h2>
+          <p class="context-lines">
+            <span>Where people</span>
+            <span>enter Malaysia</span>
+            <span>by state.</span>
+            <span>Larger dots</span>
+            <span>mean more</span>
+            <span>arrivals.</span>
+          </p>
+          <p class="callout context-lines">
+            <span>Johor stands out</span>
+            <span>as the main</span>
+            <span>land gateway.</span>
+          </p>
+        </div>
+        <div>
+          <div id="gatewayMap" class="vis-container main-map"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-grid">
+        <div>
+          <h2>Gateways Turn Mobility Into Seasons</h2>
+          <p>
+            Cross-border mobility is not evenly spread through the year. When arrivals are grouped by
+            entry state, movement starts to look rhythmic rather than random.
+          </p>
+          <p class="callout">
+            Johor is used as the clearest land-border gateway for Malaysia-Singapore movement.
+          </p>
+        </div>
+        <div class="stack">
+          <div id="gatewayHeatmap" class="vis-container"></div>
+          <div class="paired">
+            <div id="monthlyArrivals" class="vis-container"></div>
+            <div id="johorYearly" class="vis-container"></div>
+          </div>
+          <p class="note">The chart data is pre-summarised in <code>data/mobility_summary.js</code>, so the page does not need to fetch large CSV files.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-grid">
+        <div>
+          <h2>Movement Concentrates Around a Few Places</h2>
+          <p>
+            Malaysia's foreign-arrival flow is anchored by a small number of entry states. The ranking
+            separates broad gateway dominance from the Johor-specific cross-border story.
+          </p>
+        </div>
+        <div class="stack">
+          <div class="paired">
+            <div id="entryRanking" class="vis-container"></div>
+            <div id="johorCountryTop" class="vis-container"></div>
+          </div>
+          <div id="genderJohor" class="vis-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-grid">
+        <div>
+          <h2>Intercity Rail Carries Its Own Calendar</h2>
+          <p>
+            KTMB services show a separate layer of mobility: ETS and Intercity describe longer-distance
+            travel, Komuter services show regional flows, and Shuttle Tebrau connects directly to the
+            cross-border theme.
+          </p>
+          <p class="callout">
+            Monthly aggregation reduces daily noise, while service totals show the scale of each corridor.
+          </p>
+        </div>
+        <div class="stack">
+          <div id="ktmbMonthly" class="vis-container"></div>
+          <div class="paired">
+            <div id="ktmbServiceTotals" class="vis-container"></div>
+            <div id="weekdayProfile" class="vis-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-grid">
+        <div>
+          <h2>Public Transport Has a Daily Pulse</h2>
+          <p>
+            Headline ridership brings bus and rail services into the same frame. This supports the
+            abstract's focus on everyday public movement without turning the page into a technical
+            operations dashboard.
+          </p>
+        </div>
+        <div class="stack">
+          <div id="publicMonthly" class="vis-container"></div>
+          <div class="paired">
+            <div id="modeTotals" class="vis-container"></div>
+            <div id="busVsRail" class="vis-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-grid">
+        <div>
+          <h2>Four Datasets, One Mobility Story</h2>
+          <p>
+            The project combines temporal and geographic evidence: arrivals explain gateway pressure,
+            public transport explains daily movement, and KTMB data explains intercity and cross-border
+            rail behaviour.
+          </p>
+        </div>
+        <div>
+          <div id="datasetMap" class="vis-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Data sources: Malaysia Immigration Department via data.gov.my, Prasarana Malaysia via data.gov.my,
+      and KTMB via data.gov.my. Original CSV files are stored in the <code>data</code> folder.
+    </footer>
+  </main>
+
+  <script>
+    const D = window.MOBILITY_DATA;
+
+    const baseConfig = {
+      background: "transparent",
+      autosize: { type: "fit", contains: "padding" },
+      config: {
+        font: "Inter, Segoe UI, Arial, sans-serif",
+        title: {
+          anchor: "start",
+          color: "#17212b",
+          fontSize: 17,
+          subtitleColor: "#5c6773",
+          subtitleFontSize: 12
+        },
+        axis: {
+          labelColor: "#4d5964",
+          titleColor: "#4d5964",
+          gridColor: "#e7e8e3",
+          domainColor: "#cdd3cf",
+          tickColor: "#cdd3cf"
+        },
+        legend: {
+          labelColor: "#4d5964",
+          titleColor: "#4d5964",
+          orient: "bottom"
+        },
+        view: { stroke: null }
+      }
+    };
+
+    const blue = "#276fbf";
+    const teal = "#288b9b";
+    const gold = "#d69b2d";
+    const purple = "#6f6aa8";
+    const rose = "#b45b7a";
+    const olive = "#557f4f";
+    const slate = "#66717c";
+    const amber = "#9a7135";
+
+    const stateDomain = ["Selangor", "Johor", "Pulau Pinang", "Kedah", "Sarawak", "Sabah", "Perlis", "Perak", "Kelantan", "W.P. Labuan"];
+    const stateRange = [blue, gold, purple, teal, rose, olive, slate, amber, "#7d8fb3", "#b0829a"];
+    const serviceDomain = ["ETS", "Intercity", "Komuter Utara", "Komuter", "Shuttle Tebrau"];
+    const serviceRange = [blue, gold, purple, teal, rose];
+    const modeDomain = ["Rapid KL Bus", "Rapid Kuantan Bus", "Rapid Penang Bus", "ETS", "Intercity", "Shuttle Tebrau", "Komuter", "Komuter Utara"];
+    const modeRange = [gold, amber, olive, blue, purple, rose, teal, slate];
+    const genderRange = [blue, rose];
+    const dayTypeRange = [blue, gold];
+    const layerRange = [blue, gold, purple, teal];
+    const mapSource = "json/countries-110m.json";
+    const mapLabelStates = ["Selangor", "Johor", "Pulau Pinang", "Sabah", "Sarawak"];
+
+    const gatewayCoordinates = {
+      Selangor: { longitude: 101.5, latitude: 3.1 },
+      Johor: { longitude: 103.7, latitude: 1.7 },
+      "Pulau Pinang": { longitude: 100.3, latitude: 5.4 },
+      Kedah: { longitude: 100.4, latitude: 6.1 },
+      Sarawak: { longitude: 113.0, latitude: 2.8 },
+      Sabah: { longitude: 117.1, latitude: 5.6 },
+      Perlis: { longitude: 100.2, latitude: 6.5 },
+      Perak: { longitude: 101.0, latitude: 4.6 },
+      Kelantan: { longitude: 102.2, latitude: 5.4 },
+      "W.P. Labuan": { longitude: 115.2, latitude: 5.3 }
+    };
+
+    const gatewayPoints = D.entryRanking
+      .filter(d => gatewayCoordinates[d.state])
+      .map(d => ({ ...d, ...gatewayCoordinates[d.state] }));
+    const gatewayLabels = gatewayPoints.filter(d => mapLabelStates.includes(d.state));
+
+    const specs = {
+      gatewayMap: {
+        ...baseConfig,
+        width: "container",
+        height: 470,
+        projection: { type: "mercator", center: [109, 4.2], scale: 1280 },
+        title: {
+          text: "1. Main Map: Malaysia's Arrival Gateways",
+          subtitle: "Point size represents total arrivals by state of entry"
+        },
+        layer: [
+          {
+            data: {
+              url: mapSource,
+              format: { type: "topojson", feature: "countries" }
+            },
+            transform: [{ filter: "datum.id == 458 || datum.id == '458' || datum.properties.name == 'Malaysia'" }],
+            mark: { type: "geoshape", fill: "#dfe7e5", stroke: "#7d8b86", strokeWidth: 1.2 }
+          },
+          {
+            data: { values: gatewayPoints },
+            mark: { type: "circle", opacity: 0.82, stroke: "#ffffff", strokeWidth: 1.4 },
+            encoding: {
+              longitude: { field: "longitude", type: "quantitative" },
+              latitude: { field: "latitude", type: "quantitative" },
+              size: { field: "value", type: "quantitative", title: "Arrivals", scale: { range: [140, 4200] } },
+              color: {
+                field: "state",
+                type: "nominal",
+                title: "Entry state",
+                scale: { domain: stateDomain, range: stateRange }
+              },
+              tooltip: [
+                { field: "state", title: "Entry state" },
+                { field: "value", title: "Total arrivals", format: "," }
+              ]
+            }
+          },
+          {
+            data: { values: gatewayLabels },
+            mark: { type: "text", dy: -15, fontSize: 11, fontWeight: 700, color: "#17212b" },
+            encoding: {
+              longitude: { field: "longitude", type: "quantitative" },
+              latitude: { field: "latitude", type: "quantitative" },
+              text: { field: "state" }
+            }
+          }
+        ]
+      },
+
+      gatewayHeatmap: {
+        ...baseConfig,
+        width: "container",
+        height: 330,
+        title: {
+          text: "2. Seasonal Arrivals by Entry State",
+          subtitle: "Monthly arrivals by selected gateway state"
+        },
+        data: { values: D.gatewayHeatmap },
+        params: [{
+          name: "entry_state",
+          value: "Johor",
+          bind: {
+            input: "select",
+            name: "Entry state: ",
+            options: ["Johor", "Selangor", "Pulau Pinang", "Kedah", "Perlis", "Sabah", "Sarawak"]
+          }
+        }],
+        transform: [{ filter: "datum.state == entry_state" }],
+        mark: { type: "rect", cornerRadius: 2, stroke: "white", strokeWidth: 1 },
+        encoding: {
+          x: { field: "month", type: "ordinal", title: "Month", sort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+          y: { field: "year", type: "ordinal", title: "Year" },
+          color: { field: "value", type: "quantitative", title: "Arrivals", scale: { scheme: "yellowgreenblue" } },
+          tooltip: [{ field: "state" }, { field: "year" }, { field: "month" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      monthlyArrivals: {
+        ...baseConfig,
+        width: "container",
+        height: 260,
+        title: { text: "3. National Arrival Rhythm", subtitle: "Total monthly arrivals across all entry states" },
+        data: { values: D.monthlyArrivals },
+        mark: { type: "area", line: true, opacity: 0.55, color: blue },
+        encoding: {
+          x: { field: "month", type: "temporal", title: "Month" },
+          y: { field: "value", type: "quantitative", title: "Arrivals", axis: { format: "s" } },
+          tooltip: [{ field: "month", type: "temporal", format: "%b %Y" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      johorYearly: {
+        ...baseConfig,
+        width: "container",
+        height: 260,
+        title: { text: "4. Johor Gateway Recovery", subtitle: "Annual arrivals through Johor" },
+        data: { values: D.johorYearlyRows },
+        mark: { type: "bar", cornerRadiusEnd: 3, color: gold },
+        encoding: {
+          x: { field: "year", type: "ordinal", title: "Year" },
+          y: { field: "value", type: "quantitative", title: "Arrivals", axis: { format: "s" } },
+          tooltip: [{ field: "year" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      entryRanking: {
+        ...baseConfig,
+        width: "container",
+        height: 330,
+        title: { text: "5. Top Entry States", subtitle: "Total arrivals by state of entry" },
+        data: { values: D.entryRanking },
+        mark: { type: "bar", cornerRadiusEnd: 3 },
+        encoding: {
+          y: { field: "state", type: "nominal", title: null, sort: "-x" },
+          x: { field: "value", type: "quantitative", title: "Arrivals", axis: { format: "s" } },
+          color: { field: "state", type: "nominal", legend: null, scale: { domain: stateDomain, range: stateRange } },
+          tooltip: [{ field: "state", title: "Entry state" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      johorCountryTop: {
+        ...baseConfig,
+        width: "container",
+        height: 330,
+        title: { text: "6. Johor's Largest Nationality Flows", subtitle: "Top nationalities entering through Johor" },
+        data: { values: D.johorCountryTop },
+        mark: { type: "bar", cornerRadiusEnd: 3, color: gold },
+        encoding: {
+          y: { field: "country", type: "nominal", title: "Nationality", sort: "-x" },
+          x: { field: "value", type: "quantitative", title: "Arrivals", axis: { format: "s" } },
+          tooltip: [{ field: "country", title: "Nationality" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      genderJohor: {
+        ...baseConfig,
+        width: "container",
+        height: 230,
+        title: { text: "7. Johor Arrivals by Recorded Sex", subtitle: "Aggregated male and female arrivals" },
+        data: { values: D.genderJohorRows },
+        mark: { type: "arc", innerRadius: 55, outerRadius: 100 },
+        encoding: {
+          theta: { field: "value", type: "quantitative" },
+          color: { field: "gender", type: "nominal", scale: { range: genderRange } },
+          tooltip: [{ field: "gender" }, { field: "value", title: "Arrivals", format: "," }]
+        }
+      },
+
+      ktmbMonthly: {
+        ...baseConfig,
+        width: "container",
+        height: 340,
+        title: { text: "8. Monthly KTMB Ridership", subtitle: "Intercity, ETS, Komuter, Komuter Utara, and Shuttle Tebrau" },
+        data: { values: D.ktmbMonthlyRows },
+        mark: { type: "line", strokeWidth: 2.4 },
+        encoding: {
+          x: { field: "month", type: "temporal", title: "Month" },
+          y: { field: "ridership", type: "quantitative", title: "Ridership", axis: { format: "s" } },
+          color: { field: "service", type: "nominal", title: "Service", scale: { domain: serviceDomain, range: serviceRange } },
+          tooltip: [{ field: "month", type: "temporal", format: "%b %Y" }, { field: "service" }, { field: "ridership", format: "," }]
+        }
+      },
+
+      ktmbServiceTotals: {
+        ...baseConfig,
+        width: "container",
+        height: 280,
+        title: { text: "9. KTMB Service Scale", subtitle: "Total daily-record ridership by service" },
+        data: { values: D.ktmbServiceTotalRows },
+        mark: { type: "bar", cornerRadiusEnd: 3 },
+        encoding: {
+          y: { field: "service", type: "nominal", title: null, sort: "-x" },
+          x: { field: "value", type: "quantitative", title: "Ridership", axis: { format: "s" } },
+          color: { field: "service", type: "nominal", legend: null, scale: { domain: serviceDomain, range: serviceRange } },
+          tooltip: [{ field: "service" }, { field: "value", title: "Ridership", format: "," }]
+        }
+      },
+
+      weekdayProfile: {
+        ...baseConfig,
+        width: "container",
+        height: 280,
+        title: { text: "10. Weekday vs Weekend", subtitle: "Average daily KTMB ridership" },
+        data: { values: D.weekdayProfile },
+        mark: { type: "bar", cornerRadiusEnd: 2 },
+        encoding: {
+          y: { field: "service", type: "nominal", title: null, sort: ["ETS", "Intercity", "Komuter Utara", "Komuter", "Shuttle Tebrau"] },
+          x: { field: "value", type: "quantitative", title: "Average ridership", axis: { format: "s" } },
+          color: { field: "dayType", type: "nominal", title: null, scale: { range: dayTypeRange } },
+          yOffset: { field: "dayType" },
+          tooltip: [{ field: "service" }, { field: "dayType" }, { field: "value", title: "Average ridership", format: "," }]
+        }
+      },
+
+      publicMonthly: {
+        ...baseConfig,
+        width: "container",
+        height: 340,
+        title: { text: "11. Public Transport Monthly Pulse", subtitle: "Headline bus and rail ridership by selected mode" },
+        data: { values: D.publicMonthlyRows },
+        mark: { type: "line", strokeWidth: 1.9 },
+        encoding: {
+          x: { field: "month", type: "temporal", title: "Month" },
+          y: { field: "value", type: "quantitative", title: "Ridership", axis: { format: "s" } },
+          color: { field: "mode", type: "nominal", title: "Mode", scale: { domain: modeDomain, range: modeRange } },
+          tooltip: [{ field: "month", type: "temporal", format: "%b %Y" }, { field: "mode" }, { field: "value", title: "Ridership", format: "," }]
+        }
+      },
+
+      modeTotals: {
+        ...baseConfig,
+        width: "container",
+        height: 280,
+        title: { text: "12. Mode Totals", subtitle: "Total ridership in the headline dataset" },
+        data: { values: D.modeTotalsRows },
+        mark: { type: "bar", cornerRadiusEnd: 3 },
+        encoding: {
+          y: { field: "mode", type: "nominal", title: null, sort: "-x" },
+          x: { field: "value", type: "quantitative", title: "Ridership", axis: { format: "s" } },
+          color: { field: "mode", type: "nominal", legend: null, scale: { domain: modeDomain, range: modeRange } },
+          tooltip: [{ field: "mode" }, { field: "value", title: "Ridership", format: "," }]
+        }
+      },
+
+      busVsRail: {
+        ...baseConfig,
+        width: "container",
+        height: 280,
+        title: { text: "13. Bus vs Rail Headline Trend", subtitle: "Monthly grouped ridership" },
+        data: { values: D.busVsRailRows },
+        mark: { type: "area", opacity: 0.46, line: true },
+        encoding: {
+          x: { field: "month", type: "temporal", title: "Month" },
+          y: { field: "value", type: "quantitative", title: "Ridership", axis: { format: "s" } },
+          color: { field: "modeGroup", type: "nominal", title: null, scale: { domain: ["Bus", "Rail"], range: [gold, blue] } },
+          tooltip: [{ field: "month", type: "temporal", format: "%b %Y" }, { field: "modeGroup" }, { field: "value", title: "Ridership", format: "," }]
+        }
+      },
+
+      datasetMap: {
+        ...baseConfig,
+        width: "container",
+        height: 280,
+        title: { text: "14. Dataset Role Map", subtitle: "How each dataset supports the visual narrative" },
+        data: { values: D.datasetMap },
+        mark: { type: "circle", opacity: 0.88, stroke: "#ffffff", strokeWidth: 1.5 },
+        encoding: {
+          x: { field: "layer", type: "nominal", title: null, axis: { labelAngle: 0 } },
+          y: { field: "dataset", type: "nominal", title: null },
+          size: { field: "value", type: "quantitative", legend: null, scale: { range: [700, 2600] } },
+          color: { field: "layer", type: "nominal", legend: null, scale: { range: layerRange } },
+          tooltip: [{ field: "dataset" }, { field: "layer" }, { field: "evidence" }]
+        }
+      }
+    };
+
+    Object.entries(specs).forEach(([id, spec]) => {
+      vegaEmbed(`#${id}`, spec, { actions: false, renderer: "svg" });
+    });
+  </script>
+</body>
+</html>

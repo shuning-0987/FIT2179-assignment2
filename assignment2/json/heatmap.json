@@ -1,0 +1,149 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Seasonal Cross-Border Arrivals Through Johor",
+    "subtitle": "Monthly international arrivals by state of entry (2019–2024)",
+    "anchor": "start",
+    "fontSize": 22,
+    "subtitleFontSize": 14
+  },
+
+  "width": 700,
+  "height": 350,
+
+  "data": {
+    "url": "../data/arrivals_soe.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+
+  "transform": [
+    {
+      "filter": "lower(datum.soe) == 'johor'"
+    },
+
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "arrivals",
+          "as": "total_arrivals"
+        }
+      ],
+      "groupby": ["date"]
+    },
+
+    {
+      "calculate": "toDate(datum.date)",
+      "as": "parsed_date"
+    },
+
+    {
+      "calculate": "year(datum.parsed_date)",
+      "as": "year"
+    },
+
+    {
+      "calculate": "month(datum.parsed_date)",
+      "as": "month_num"
+    },
+
+    {
+      "calculate": "timeFormat(datum.parsed_date, '%b')",
+      "as": "month_name"
+    }
+  ],
+
+  "mark": {
+    "type": "rect",
+    "cornerRadius": 2,
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+
+  "encoding": {
+
+    "x": {
+      "field": "month_name",
+      "type": "ordinal",
+      "sort": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "title": "Month",
+      "axis": {
+        "labelAngle": 0,
+        "labelFontSize": 12,
+        "titleFontSize": 14
+      }
+    },
+
+    "y": {
+      "field": "year",
+      "type": "ordinal",
+      "sort": "ascending",
+      "title": "Year",
+      "axis": {
+        "labelFontSize": 12,
+        "titleFontSize": 14
+      }
+    },
+
+    "color": {
+      "field": "total_arrivals",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "scale": {
+        "scheme": "yelloworangered"
+      },
+      "legend": {
+        "gradientLength": 250,
+        "titleFontSize": 13,
+        "labelFontSize": 11
+      }
+    },
+
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "ordinal",
+        "title": "Year"
+      },
+      {
+        "field": "month_name",
+        "type": "nominal",
+        "title": "Month"
+      },
+      {
+        "field": "total_arrivals",
+        "type": "quantitative",
+        "title": "Total Arrivals",
+        "format": ","
+      }
+    ]
+  },
+
+  "config": {
+    "background": "#ffffff",
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "grid": false
+    }
+  }
+}
