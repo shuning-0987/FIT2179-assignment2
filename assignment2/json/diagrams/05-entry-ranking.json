@@ -1,0 +1,115 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 330,
+  "title": {
+    "text": "5. Top Entry States",
+    "subtitle": "Total arrivals by state of entry"
+  },
+  "data": {
+    "url": "json/data/mobility-summary.json",
+    "format": {
+      "type": "json",
+      "property": "entryRanking"
+    }
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3
+  },
+  "encoding": {
+    "y": {
+      "field": "state",
+      "type": "nominal",
+      "title": null,
+      "sort": "-x"
+    },
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "axis": {
+        "format": "s"
+      }
+    },
+    "color": {
+      "field": "state",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": [
+          "Selangor",
+          "Johor",
+          "Pulau Pinang",
+          "Kedah",
+          "Sarawak",
+          "Sabah",
+          "Perlis",
+          "Perak",
+          "Kelantan",
+          "W.P. Labuan"
+        ],
+        "range": [
+          "#276fbf",
+          "#d69b2d",
+          "#6f6aa8",
+          "#288b9b",
+          "#b45b7a",
+          "#557f4f",
+          "#66717c",
+          "#9a7135",
+          "#7d8fb3",
+          "#b0829a"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "state",
+        "title": "Entry state"
+      },
+      {
+        "field": "value",
+        "title": "Arrivals",
+        "format": ","
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json"
+}

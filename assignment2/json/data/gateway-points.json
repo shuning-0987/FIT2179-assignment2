@@ -1,0 +1,56 @@
+[
+  {
+    "state": "Johor",
+    "value": 47730355,
+    "longitude": 103.7,
+    "latitude": 1.7
+  },
+  {
+    "state": "Selangor",
+    "value": 20857446,
+    "longitude": 101.5,
+    "latitude": 3.1
+  },
+  {
+    "state": "Sarawak",
+    "value": 4593298,
+    "longitude": 113,
+    "latitude": 2.8
+  },
+  {
+    "state": "Kedah",
+    "value": 2936964,
+    "longitude": 100.4,
+    "latitude": 6.1
+  },
+  {
+    "state": "Pulau Pinang",
+    "value": 2598788,
+    "longitude": 100.3,
+    "latitude": 5.4
+  },
+  {
+    "state": "Perlis",
+    "value": 1945248,
+    "longitude": 100.2,
+    "latitude": 6.5
+  },
+  {
+    "state": "Kelantan",
+    "value": 1375331,
+    "longitude": 102.2,
+    "latitude": 5.4
+  },
+  {
+    "state": "Sabah",
+    "value": 1183338,
+    "longitude": 117.1,
+    "latitude": 5.6
+  },
+  {
+    "state": "Perak",
+    "value": 549035,
+    "longitude": 101,
+    "latitude": 4.6
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 330,
+  "title": {
+    "text": "2. Seasonal Arrivals by Entry State",
+    "subtitle": "Monthly arrivals by selected gateway state"
+  },
+  "data": {
+    "url": "json/data/mobility-summary.json",
+    "format": {
+      "type": "json",
+      "property": "gatewayHeatmap"
+    }
+  },
+  "params": [
+    {
+      "name": "entry_state",
+      "value": "Johor",
+      "bind": {
+        "input": "select",
+        "name": "Entry state: ",
+        "options": [
+          "Johor",
+          "Selangor",
+          "Pulau Pinang",
+          "Kedah",
+          "Perlis",
+          "Sabah",
+          "Sarawak"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.state == entry_state"
+    }
+  ],
+  "mark": {
+    "type": "rect",
+    "cornerRadius": 2,
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+  "encoding": {
+    "x": {
+      "field": "month",
+      "type": "ordinal",
+      "title": "Month",
+      "sort": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "y": {
+      "field": "year",
+      "type": "ordinal",
+      "title": "Year"
+    },
+    "color": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "scale": {
+        "scheme": "yellowgreenblue"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "state"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "month"
+      },
+      {
+        "field": "value",
+        "title": "Arrivals",
+        "format": ","
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json"
+}

@@ -1,0 +1,205 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 570,
+  "projection": {
+    "type": "mercator",
+    "center": [
+      109,
+      4.2
+    ],
+    "scale": 1700
+  },
+  "title": {
+    "text": "1. Main Map: Malaysia's Arrival Gateways",
+    "subtitle": "Point size represents total arrivals by state of entry"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "json/countries-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id == 458 || datum.id == '458' || datum.properties.name == 'Malaysia'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#dfe7e5",
+        "stroke": "#7d8b86",
+        "strokeWidth": 1.2
+      }
+    },
+    {
+      "data": {
+        "url": "json/data/gateway-points.json"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.82,
+        "stroke": "#ffffff",
+        "strokeWidth": 1.4
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Arrivals",
+          "scale": {
+            "range": [
+              140,
+              4200
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "values": [
+              0,
+              5000000,
+              10000000
+            ],
+            "labelLimit": 90,
+            "offset": 10
+          }
+        },
+        "color": {
+          "field": "state",
+          "type": "nominal",
+          "title": "Entry state",
+          "scale": {
+            "domain": [
+              "Selangor",
+              "Johor",
+              "Pulau Pinang",
+              "Kedah",
+              "Sarawak",
+              "Sabah",
+              "Perlis",
+              "Perak",
+              "Kelantan",
+              "W.P. Labuan"
+            ],
+            "range": [
+              "#276fbf",
+              "#d69b2d",
+              "#6f6aa8",
+              "#288b9b",
+              "#b45b7a",
+              "#557f4f",
+              "#66717c",
+              "#9a7135",
+              "#7d8fb3",
+              "#b0829a"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "columns": 5,
+            "labelLimit": 110,
+            "rowPadding": 8,
+            "columnPadding": 14
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "Entry state"
+          },
+          {
+            "field": "value",
+            "title": "Total arrivals",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "json/data/gateway-points.json"
+      },
+      "mark": {
+        "type": "text",
+        "dy": -15,
+        "fontSize": 11,
+        "fontWeight": 700,
+        "color": "#17212b"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "state"
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(['Selangor', 'Johor', 'Pulau Pinang', 'Sabah', 'Sarawak'], datum.state) >= 0"
+        }
+      ]
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "padding": {
+    "left": 4,
+    "right": 38,
+    "top": 4,
+    "bottom": 8
+  }
+}

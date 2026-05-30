@@ -1,0 +1,84 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 230,
+  "title": {
+    "text": "7. Johor Arrivals by Recorded Sex",
+    "subtitle": "Aggregated male and female arrivals"
+  },
+  "data": {
+    "url": "json/data/mobility-summary.json",
+    "format": {
+      "type": "json",
+      "property": "genderJohorRows"
+    }
+  },
+  "mark": {
+    "type": "arc",
+    "innerRadius": 55,
+    "outerRadius": 100
+  },
+  "encoding": {
+    "theta": {
+      "field": "value",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "gender",
+      "type": "nominal",
+      "scale": {
+        "range": [
+          "#276fbf",
+          "#b45b7a"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "gender"
+      },
+      {
+        "field": "value",
+        "title": "Arrivals",
+        "format": ","
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json"
+}

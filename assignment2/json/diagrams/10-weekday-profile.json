@@ -1,0 +1,112 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 280,
+  "title": {
+    "text": "10. Weekday vs Weekend",
+    "subtitle": "Average daily KTMB ridership"
+  },
+  "data": {
+    "url": "json/data/mobility-summary.json",
+    "format": {
+      "type": "json",
+      "property": "weekdayProfile"
+    }
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2
+  },
+  "encoding": {
+    "y": {
+      "field": "service",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "ETS",
+        "Intercity",
+        "Komuter Utara",
+        "Komuter",
+        "Shuttle Tebrau"
+      ]
+    },
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Average ridership",
+      "axis": {
+        "format": "s"
+      }
+    },
+    "color": {
+      "field": "dayType",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "range": [
+          "#276fbf",
+          "#d69b2d"
+        ]
+      }
+    },
+    "yOffset": {
+      "field": "dayType"
+    },
+    "tooltip": [
+      {
+        "field": "service"
+      },
+      {
+        "field": "dayType"
+      },
+      {
+        "field": "value",
+        "title": "Average ridership",
+        "format": ","
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "padding": {
+    "left": 6,
+    "right": 30,
+    "top": 4,
+    "bottom": 8
+  }
+}

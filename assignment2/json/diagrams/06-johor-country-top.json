@@ -1,0 +1,85 @@
+{
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "font": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#17212b",
+      "fontSize": 17,
+      "subtitleColor": "#5c6773",
+      "subtitleFontSize": 12,
+      "font": "Georgia, Times New Roman, serif",
+      "subtitleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "axis": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "gridColor": "#e7e8e3",
+      "domainColor": "#cdd3cf",
+      "tickColor": "#cdd3cf",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "legend": {
+      "labelColor": "#4d5964",
+      "titleColor": "#4d5964",
+      "orient": "bottom",
+      "labelFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif",
+      "titleFont": "Source Sans Pro, Inter, Segoe UI, Arial, sans-serif"
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": "container",
+  "height": 330,
+  "title": {
+    "text": "6. Johor's Largest Nationality Flows",
+    "subtitle": "Top nationalities entering through Johor"
+  },
+  "data": {
+    "url": "json/data/mobility-summary.json",
+    "format": {
+      "type": "json",
+      "property": "johorCountryTop"
+    }
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3,
+    "color": "#d69b2d"
+  },
+  "encoding": {
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "title": "Nationality",
+      "sort": "-x"
+    },
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "axis": {
+        "format": "s"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "country",
+        "title": "Nationality"
+      },
+      {
+        "field": "value",
+        "title": "Arrivals",
+        "format": ","
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json"
+}
